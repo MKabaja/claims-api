@@ -1,14 +1,17 @@
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllers();
+
 var app = builder.Build();
 
-
-
-
-app.MapGet("/", () => "ClaimsApi");
-app.MapGet("/health", () => new Health("ok"));
-
-
+app.MapControllers();
 app.Run();
 
-record Health(string Status);
+
+
+
+
+
+
+
+
