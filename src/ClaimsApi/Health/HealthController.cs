@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace ClaimsApi.health;
+namespace ClaimsApi.Health;
+
+public record HealthResponse(string Status);
 
 [ApiController]
 [Route("health")]
-
-public record HealthResponse(string Status);
 public class HealthController : ControllerBase
 {
     [HttpGet]
