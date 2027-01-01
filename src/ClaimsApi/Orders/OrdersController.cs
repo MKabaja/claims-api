@@ -6,6 +6,11 @@ namespace ClaimsApi.Orders;
 [Route("api/orders")]
 public class OrdersController(OrderRepository orderRepository) : ControllerBase
 {
+    [HttpGet]
+    public ActionResult<List<Order>> GetAll([FromQuery] string? customerName = null) =>
+        Ok(orderRepository.GetAll(customerName));
+
+
     [HttpGet("{orderNumber}")]
     public ActionResult<Order> GetByNumber(string orderNumber)
     {
@@ -16,9 +21,3 @@ public class OrdersController(OrderRepository orderRepository) : ControllerBase
             : Ok(order);
     }
 }
-
-
-
-
-
-

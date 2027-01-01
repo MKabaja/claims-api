@@ -5,6 +5,18 @@ public class OrderRepository
     public Order? Find(string orderNumber) =>
          _orders.GetValueOrDefault(orderNumber);
 
+    public List<Order> GetAll(string? customerName = null)
+    {
+        IEnumerable<Order> orders = _orders.Values;
+        var comparison = StringComparison.OrdinalIgnoreCase;
+        bool MatchesCustomerName(Order order) => string.IsNullOrWhiteSpace(customerName) || order.Customer.Contains(customerName, comparison);
+
+        return orders
+             .Where(MatchesCustomerName)
+             .OrderByDescending(order => order.DeliveredAt)
+             .ToList();
+    }
+
     private readonly Dictionary<string, Order> _orders = new(StringComparer.OrdinalIgnoreCase)
     {
         ["ZAM-001"] = new Order(
