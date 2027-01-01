@@ -5,7 +5,7 @@ public class OrderRepository
     public Order? Find(string orderNumber) =>
          _orders.GetValueOrDefault(orderNumber);
 
-    private readonly Dictionary<string, Order> _orders = new()
+    private readonly Dictionary<string, Order> _orders = new(StringComparer.OrdinalIgnoreCase)
     {
         ["ZAM-001"] = new Order(
             "ZAM-001",
