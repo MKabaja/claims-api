@@ -17,7 +17,7 @@ public class OrdersController(OrderRepository orderRepository) : ControllerBase
         var order = orderRepository.Find(orderNumber);
 
         return order is null
-            ? NotFound(new { message = $"Brak zamówienia o podanym numerze {orderNumber}." })
+            ? Problem(statusCode: StatusCodes.Status404NotFound, detail: $"Order {orderNumber} not found.")
             : Ok(order);
     }
 }
